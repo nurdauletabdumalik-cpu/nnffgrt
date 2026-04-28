@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Desserts | Product List with Cart</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f9f5f0;
+        color: #260f08;
+        padding: 20px;
+      }
+
+      .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 30px;
+      }
+
+      h1 {
+        font-size: 32px;
+        margin-bottom: 25px;
+      }
+
+      .products {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 20px;
+      }
+
+      .product {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+
+      .product img {
+        width: 100%;
+        height: 180px;
+      }
+
+      .product-info {
+        padding: 15px;
+        text-align: center;
+      }
+
+      .category {
+        font-size: 14px;
+        margin-bottom: 5px;
+      }
+
+      .name {
+        font-size: 17px;
+        font-weight: bold;
+        margin-bottom: 8px;
+        line-height: 1.3;
+      }
+
+      .price {
+        color: brown;
+        font-size: 20px;
+        font-weight: bold;
+        margin-bottom: 12px;
+      }
+
+      .add-to-cart {
+        width: 100%;
+        padding: 12px;
+        background: white;
+        border: 2px solid;
+        border-radius: 30px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      .cart {
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px;
+        height: fit-content;
+        top: 20px;
+      }
+
+      .cart h2 {
+        font-size: 24px;
+        margin-bottom: 20px;
+      }
+
+      .empty-cart {
+        text-align: center;
+        padding: 40px 20px;
+        color: brown;
+      }
+
+      .total {
+        font-size: 22px;
+        font-weight: bold;
+        text-align: right;
+        margin: 20px 0;
+      }
+
+      .confirm-btn {
+        width: 100%;
+        padding: 15px;
+        background: red;
+        color: white;
+        border: none;
+        border-radius: 30px;
+        font-size: 18px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      @media (max-width: 768px) {
+        .container {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div>
+        <h1>Desserts</h1>
+        <div class="products" id="products">
+          <div class="product">
+            <img src="image-waffle-desktop.jpg" />
+            <div class="product-info">
+              <div class="category">Waffle</div>
+              <div class="name">Waffle with Berries</div>
+              <div class="price">$6.50</div>
+              <button class="add-to-cart" data-id="1">Add to Cart</button>
+            </div>
+          </div>
+
+          <div class="product">
+            <img src="image-creme-brulee-desktop.jpg" />
+            <div class="product-info">
+              <div class="category">Crème Brûlée</div>
+              <div class="name">Vanilla Bean Crème Brûlée</div>
+              <div class="price">$7.00</div>
+              <button class="add-to-cart" data-id="2">Add to Cart</button>
+            </div>
+          </div>
+
+          <div class="product">
+            <img src="image-macaron-desktop.jpg" />
+            <div class="product-info">
+              <div class="category">Macaron</div>
+              <div class="name">Macaron Mix of Five</div>
+              <div class="price">$8.00</div>
+              <button class="add-to-cart" data-id="3">Add to Cart</button>
+            </div>
+          </div>
+
+          <div class="product">
+            <img src="image-tiramisu-desktop.jpg" />
+            <div class="product-info">
+              <div class="category">Tiramisu</div>
+              <div class="name">Classic Tiramisu</div>
+              <div class="price">$5.50</div>
+              <button class="add-to-cart" data-id="4">Add to Cart</button>
+            </div>
+          </div>
+
+          <div class="product">
+            <img src="image-baklava-desktop.jpg" />
+            <div class="product-info">
+              <div class="category">Baklava</div>
+              <div class="name">Pistachio Baklava</div>
+              <div class="price">$4.00</div>
+              <button class="add-to-cart" data-id="5">Add to Cart</button>
+            </div>
+          </div>
+
+          <div class="product">
+            <img src="image-meringue-desktop.jpg" />
+            <div class="product-info">
+              <div class="category">Pie</div>
+              <div class="name">Lemon Meringue Pie</div>
+              <div class="price">$5.00</div>
+              <button class="add-to-cart" data-id="6">Add to Cart</button>
+            </div>
+          </div>
+
+          <div class="product">
+            <img src="image-cake-desktop.jpg" />
+            <div class="product-info">
+              <div class="category">Cake</div>
+              <div class="name">Red Velvet Cake</div>
+              <div class="price">$4.50</div>
+              <button class="add-to-cart" data-id="7">Add to Cart</button>
+            </div>
+          </div>
+
+          <div class="product">
+            <img src="image-brownie-desktop.jpg" />
+            <div class="product-info">
+              <div class="category">Brownie</div>
+              <div class="name">Salted Caramel Brownie</div>
+              <div class="price">$4.50</div>
+              <button class="add-to-cart" data-id="8">Add to Cart</button>
+            </div>
+          </div>
+
+          <div class="product">
+            <img src="image-panna-cotta-desktop.jpg" />
+            <div class="product-info">
+              <div class="category">Panna Cotta</div>
+              <div class="name">Vanilla Panna Cotta</div>
+              <div class="price">$6.50</div>
+              <button class="add-to-cart" data-id="9">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cart">
+        <h2>Your Cart (<span class="cart-count">0</span>)</h2>
+        <div id="cart-items">
+          <div class="empty-cart">
+            <p>Your added items will appear here</p>
+          </div>
+        </div>
+        <div class="cart-total" style="display: none">
+          <div class="total">
+            Order Total: $<span class="total-price">0.00</span>
+          </div>
+          <button class="confirm-btn">Confirm Order</button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

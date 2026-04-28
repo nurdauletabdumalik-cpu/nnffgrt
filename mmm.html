@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Desserts | Product List with Cart</title>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f9f5f0;
+        color: #260f08;
+        padding: 20px;
+      }
+
+      .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 30px;
+      }
+
+      h1 {
+        font-size: 32px;
+        margin-bottom: 25px;
+      }
+
+      .products {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 20px;
+      }
+
+      .product {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+
+      .product img {
+        width: 100%;
+        height: 180px;
+      }
+
+      .product-info {
+        padding: 15px;
+        text-align: center;
+      }
+
+      .category {
+        font-size: 14px;
+        margin-bottom: 5px;
+      }
+
+      .name {
+        font-size: 17px;
+        font-weight: bold;
+        margin-bottom: 8px;
+      }
+
+      .price {
+        color: brown;
+        font-size: 20px;
+        font-weight: bold;
+        margin-bottom: 12px;
+      }
+
+      .add-to-cart {
+        width: 100%;
+        padding: 12px;
+        background: white;
+        border: 2px solid;
+        border-radius: 30px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      .cart {
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+
+      .cart h2 {
+        font-size: 24px;
+        margin-bottom: 20px;
+      }
+
+      .cart-item {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+        border-bottom: 1px solid #eee;
+        padding-bottom: 5px;
+      }
+
+      .remove {
+        cursor: pointer;
+        color: red;
+        font-weight: bold;
+      }
+
+      .total {
+        font-size: 22px;
+        font-weight: bold;
+        text-align: right;
+        margin-top: 20px;
+      }
+
+      @media (max-width: 768px) {
+        .container {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <!-- PRODUCTS -->
+      <div>
+        <h1>Desserts</h1>
+
+        <div class="products">
+          <div class="product">
+            <img src="/image-baklava-tablet.jpg" />
+            <div class="product-info">
+              <div class="category">Waffle</div>
+              <div class="name">Waffle with Berries</div>
+              <div class="price">$6.50</div>
+              <button
+                class="add-to-cart"
+                data-name="Waffle with Berries"
+                data-price="6.5"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+
+          <div class="product">
+            <img src="/assets/images/image-brownie-desktop.jpg" />
+            <div class="product-info">
+              <div class="category">Tiramisu</div>
+              <div class="name">Classic Tiramisu</div>
+              <div class="price">$5.50</div>
+              <button class="add-to-cart" data-name="Tiramisu" data-price="5.5">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CART -->
+      <div class="cart">
+        <h2>Your Cart (<span id="count">0</span>)</h2>
+
+        <div id="cart-items"></div>
+
+        <div class="total">Total: $<span id="total">0.00</span></div>
+      </div>
+    </div>
+
+    <script>
+      let cart = [];
+
+      // ADD TO CART (EVENT LISTENER)
+      document.querySelectorAll(".add-to-cart").forEach((button) => {
+        button.addEventListener("click", function () {
+          const name = this.getAttribute("data-name");
+          const price = parseFloat(this.getAttribute("data-price"));
+
+          cart.push({ name, price });
+          render();
+        });
+      });
+
+      // REMOVE ITEM
+      function removeItem(index) {
+        cart.splice(index, 1);
+        render();
+      }
+
+      // RENDER CART
+      function render() {
+        const cartBox = document.getElementById("cart-items");
+        const count = document.getElementById("count");
+        const totalEl = document.getElementById("total");
+
+        cartBox.innerHTML = "";
+
+        let total = 0;
+
+        cart.forEach((item, index) => {
+          total += item.price;
+
+          const div = document.createElement("div");
+          div.className = "cart-item";
+
+          div.innerHTML = `
+        <span>${item.name} - $${item.price}</span>
+        <span class="remove" onclick="removeItem(${index})">✖</span>
+      `;
+
+          cartBox.appendChild(div);
+        });
+
+        count.textContent = cart.length;
+        totalEl.textContent = total.toFixed(2);
+      }
+    </script>
+  </body>
+</html>
